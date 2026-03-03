@@ -21,15 +21,16 @@ function Section01() {
               We'd Love to
             </h1>
 
-            <div className="animate-fade-in my-4 lg:my-0" style={{ animationDelay: '0.2s' }}>
-             <WppButton />
-            </div>
+           
           </div>
 
-          <div className="flex justify-center">
+          <div className="flex lg:flex-row flex-col items-center justify-center gap-2 lg:gap-6">
             <h1 className="uppercase text-[40px] sm:text-[50px] md:text-[60px] lg:text-[60px] xl:text-[70px] 2xl:text-[90px] encode-sans-medium leading-none animate-fade-in-up bg-gradient-to-r from-[#191919] to-[#919191] bg-clip-text text-transparent" style={{ animationDelay: '0.3s' }}>
               Hear From You
             </h1>
+            <div className="animate-fade-in my-4 lg:my-0" style={{ animationDelay: '0.2s' }}>
+             <WppButton />
+            </div>
           </div>
           <div className='mt-4 sm:mt-6 md:mt-8 lg:mt-10 xl:mt-12 2xl:mt-14 flex justify-center'>
             <div className='max-w-[80%] animate-fade-in-up' style={{ animationDelay: '0.4s' }}>

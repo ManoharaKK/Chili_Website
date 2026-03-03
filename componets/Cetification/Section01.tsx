@@ -39,13 +39,13 @@ function Section01() {
                                         animationDelay: '0.1s'
                                     }}>
                                     Quality You Can
-                                    <div className='flex flex-row gap-4 items-center justify-center'>
+                                    <div className='flex sm:flex-row flex-col my-0 sm:my-4 gap-4 items-center justify-center'>
                                         <div>
                                         <h1 className='uppercase text-[40px] sm:text-[50px] md:text-[60px] lg:text-[70px] xl:text-[80px] 2xl:text-[100px] encode-sans-medium leading-[1.1] bg-clip-text text-transparent'>
                                             TRUST
                                         </h1>
                                         </div>
-                                        <div className='my-2 sm:my-0'>
+                                        <div className='my-2 sm:my-0 items-center justify-center'>
                                             <WppButton />
                                         </div>
                                     </div>

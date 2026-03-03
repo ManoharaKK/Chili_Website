@@ -54,10 +54,10 @@ function Section01() {
                   Premium </h1>
               </div>
 
-              <div className="sm:flex  items-center gap-2 lg:gap-6">
+              <div className="flex  items-center gap-2 sm:gap-4 lg:gap-6">
                 <h1 className="uppercase text-[38px] sm:text-[50px] md:text-[60px] lg:text-[60px] xl:text-[70px] 2xl:text-[90px] encode-sans-medium leading-none animate-fade-in-up bg-gradient-to-r from-[#191919] to-[#383838] bg-clip-text text-transparent" style={{ animationDelay: '0.1s' }}>
                   Spices</h1>
-                <div className="z-10 animate-fade-in ml-[20px] sm:ml-0 my-2 sm:my-0" style={{ animationDelay: '0.3s' }}>
+                <div className="z-10 animate-fade-in  sm:ml-0  my-2 sm:my-0" style={{ animationDelay: '0.3s' }}>
                   <Brownbutton />
                 </div>
               </div>
