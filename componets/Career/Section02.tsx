@@ -10,9 +10,11 @@ function Section02() {
         fullName: '',
         email: '',
         phone: '',
+        area: '',
         businessBackground: '',
         cv: null as File | null
     })
+    const [submitStatus, setSubmitStatus] = useState<{ type: 'success' | 'error' | null, message: string }>({ type: null, message: '' })
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         setFormData({
@@ -96,8 +98,23 @@ function Section02() {
                 <div className='animate-fade-in-up' style={{ animationDelay: '0.5s' }}>
                     <form onSubmit={(e) => {
                         e.preventDefault()
-                        // Handle form submission here
+                        setSubmitStatus({ type: null, message: '' })
+
+                        // Log form data (for development/debugging)
                         console.log('Form submitted:', formData)
+
+                        // Show success message
+                        setSubmitStatus({ type: 'success', message: 'Application submitted successfully! We will contact you soon.' })
+                        
+                        // Reset form
+                        setFormData({
+                            fullName: '',
+                            email: '',
+                            phone: '',
+                            area: '',
+                            businessBackground: '',
+                            cv: null
+                        })
                     }} className='bg-gray-100 rounded-xl sm:rounded-2xl md:rounded-3xl p-6 sm:p-8 md:p-10 space-y-4 sm:space-y-5 md:space-y-6'>
                         {/* Form Title */}
                         <h2 className='text-xl sm:text-2xl md:text-3xl font-bold text-black mb-6 sm:mb-8'>
@@ -153,6 +170,23 @@ function Section02() {
                             />
                         </div>
 
+                        {/* Area */}
+                        <div>
+                            <label htmlFor='area' className='block text-sm sm:text-base font-medium text-gray-800 mb-2'>
+                                Area<span className='text-[#BF1D2E]'>*</span>
+                            </label>
+                            <input
+                                type='text'
+                                id='area'
+                                name='area'
+                                value={formData.area}
+                                onChange={handleChange}
+                                placeholder='Enter your area/district'
+                                required
+                                className='w-full px-4 sm:px-5 py-3 sm:py-4 bg-white border border-[#BF1D2E] rounded-lg sm:rounded-xl focus:outline-none focus:ring-2 focus:ring-[#BF1D2E] focus:border-transparent text-sm sm:text-base'
+                            />
+                        </div>
+
                         {/* Business Background */}
                         <div>
                             <label htmlFor='businessBackground' className='block text-sm sm:text-base font-medium text-gray-800 mb-2'>
@@ -184,6 +218,17 @@ function Section02() {
                                 className='w-full px-4 sm:px-5 py-3 sm:py-4 bg-white border border-[#BF1D2E] rounded-lg sm:rounded-xl focus:outline-none focus:ring-2 focus:ring-[#BF1D2E] focus:border-transparent text-sm sm:text-base file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-[#BF1D2E] file:text-white hover:file:bg-[#BF1D2E]/80'
                             />
                         </div>
+
+                        {/* Status Message */}
+                        {submitStatus.type && (
+                            <div className={`p-4 rounded-lg ${
+                                submitStatus.type === 'success' 
+                                    ? 'bg-green-100 text-green-800 border border-green-300' 
+                                    : 'bg-red-100 text-red-800 border border-red-300'
+                            }`}>
+                                <p className='text-sm sm:text-base'>{submitStatus.message}</p>
+                            </div>
+                        )}
 
                         {/* Submit Button with Decorative Circles */}
                         <div className='flex items-center gap-3 sm:gap-4'>

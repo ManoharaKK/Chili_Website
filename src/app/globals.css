@@ -55,6 +55,13 @@ body {
   font-weight: 400;
   line-height: 0.9; 
 }
+.encode-sans-mediumnew {
+  font-family: var(--font-encode-sans), sans-serif;
+  margin: 0 !important;
+  padding: 0 !important;
+  font-weight: 400;
+  line-height: 1.2; 
+}
 
 .encode-sans-semibold {
   font-family: var(--font-encode-sans), sans-serif;
@@ -540,6 +547,49 @@ h1, h2, h3, h4, h5, h6 {
   }
 }
 
+@keyframes slideInLeft {
+  0% {
+    opacity: 0;
+    transform: translateX(-100px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes carouselLeftToRight {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes modernFloat {
+  0% {
+    opacity: 0;
+    transform: scale(0.8) translateY(30px);
+  }
+  50% {
+    transform: scale(1) translateY(-10px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
 @keyframes scaleIn {
   0% {
     transform: scale(0);
@@ -564,6 +614,15 @@ h1, h2, h3, h4, h5, h6 {
   animation: slideInRight 1.5s ease-in-out forwards;
 }
 
+.animate-slide-in-left {
+  opacity: 0;
+  animation: slideInLeft 1.5s ease-in-out forwards;
+}
+
+.animate-carousel-left-to-right {
+  animation: carouselLeftToRight 30s linear infinite;
+}
+
 .animate-fade-in-smooth {
   opacity: 0;
   animation: fadeIn 2.5s ease-in-out forwards;
@@ -572,6 +631,27 @@ h1, h2, h3, h4, h5, h6 {
 .animate-scale-in {
   transform: scale(0);
   animation: scaleIn 2s ease-in-out forwards;
+}
+
+@keyframes scaleInUp {
+  0% {
+    transform: scale(0.3) translateY(50px);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1) translateY(0);
+    opacity: 0.9;
+  }
+}
+
+.animate-scale-in-up {
+  animation: scaleInUp 1.5s ease-out forwards;
+  transform-origin: center bottom;
+}
+
+.animate-modern-float {
+  opacity: 0;
+  animation: modernFloat 1.2s ease-out forwards, gentleFloat 3s ease-in-out 1.2s infinite;
 }
 
 
